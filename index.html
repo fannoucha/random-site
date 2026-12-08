@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>RANDOM.EXE | Le Maître Aléatoire</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Rubik+Mono+One&display=swap');
+
+:root {
+
+  --bg:#101014;
+
+  --panel:#1b1b25;
+
+  --accent:#b4ff39;
+
+  --pink:#ff43a5;
+
+}
+
+* { box-sizing:border-box; }
+
+body {
+
+  margin:0;
+
+  background:var(--bg);
+
+  color:white;
+
+  font-family:'Space Mono',monospace;
+
+  overflow-x:hidden;
+
+  transition:background .3s;
+
+}
+
+header {
+
+  padding:22px;
+
+  border-bottom:2px dashed #ffffff30;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+}
+
+.logo {
+
+  font-family:'Rubik Mono One';
+
+  font-size:clamp(20px,4vw,32px);
+
+  color:var(--accent);
+
+  text-shadow:3px 3px var(--pink);
+
+}
+
+header small { color:#888; }
+
+main {
+
+  max-width:950px;
+
+  margin:auto;
+
+  padding:35px 18px;
+
+}
+
+h1 {
+
+  font-family:'Rubik Mono One';
+
+  font-size:clamp(28px,6vw,55px);
+
+  text-align:center;
+
+  margin:35px 0 10px;
+
+  transform:rotate(-2deg);
+
+}
+
+.subtitle {
+
+  text-align:center;
+
+  color:#999;
+
+  margin-bottom:40px;
+
+}
+
+.panel {
+
+  background:var(--panel);
+
+  border:2px solid #ffffff20;
+
+  padding:23px;
+
+  border-radius:15px;
+
+  margin:18px 0;
+
+  box-shadow:6px 6px 0 #000;
+
+}
+
+.panel h2 {
+
+  font-size:15px;
+
+  color:var(--accent);
+
+  text-transform:uppercase;
+
+}
+
+button {
+
+  background:var(--accent);
+
+  color:#111;
+
+  border:0;
+
+  padding:15px 19px;
+
+  font-family:inherit;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  border-radius:8px;
+
+  margin:5px;
+
+  transition:.15s;
+
+}
+
+button:hover {
+
+  transform:rotate(-2deg) scale(1.05);
+
+  box-shadow:0 0 20px #b4ff3966;
+
+}
+
+button:active { transform:scale(.92); }
+
+.pink { background:var(--pink); }
+
+.dark { background:#353541;color:white; }
+
+.danger { background:#ff4242;color:white; }
+
+.output {
+
+  background:#08080b;
+
+  padding:20px;
+
+  border-radius:10px;
+
+  min-height:90px;
+
+  display:grid;
+
+  place-items:center;
+
+  text-align:center;
+
+  font-size:19px;
+
+  margin:15px 0;
+
+  overflow-wrap:anywhere;
+
+}
+
+.big {
+
+  font-family:'Rubik Mono One';
+
+  font-size:35px;
+
+  color:var(--pink);
+
+  text-align:center;
+
+}
+
+.grid {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+
+  gap:15px;
+
+}
+
+.cat {
+
+  font-size:100px;
+
+  text-align:center;
+
+  animation:cat 1.5s infinite alternate;
+
+}
+
+@keyframes cat {
+
+  to { transform:rotate(9deg) scale(1.1); }
+
+}
+
+#terminal {
+
+  background:#050505;
+
+  color:#b4ff39;
+
+  height:180px;
+
+  overflow:auto;
+
+  padding:15px;
+
+  font-size:12px;
+
+  line-height:1.9;
+
+  border:1px solid #b4ff3944;
+
+}
+
+.popup {
+
+  position:fixed;
+
+  z-index:20;
+
+  top:50%;
+
+  left:50%;
+
+  transform:translate(-50%,-50%);
+
+  background:#fff;
+
+  color:#111;
+
+  width:min(340px,90vw);
+
+  padding:25px;
+
+  border:5px solid var(--pink);
+
+  box-shadow:0 0 0 100vmax #000a;
+
+  text-align:center;
+
+  display:none;
+
+}
+
+.popup.show { display:block; }
+
+.popup .emoji { font-size:65px; }
+
+footer {
+
+  text-align:center;
+
+  padding:35px;
+
+  color:#666;
+
+  font-size:11px;
+
+}
+
+body.glitch {
+
+  animation:glitch .15s infinite;
+
+}
+
+@keyframes glitch {
+
+  0% { transform:translate(1px,0); }
+
+  25% { transform:translate(-2px,1px); }
+
+  50% { transform:translate(2px,-1px); }
+
+  75% { transform:translate(-1px,2px); }
+
+  100% { transform:translate(0); }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">RANDOM.EXE</div>
+
+  <small>VERSION 1.0 // AUCUNE UTILITÉ</small>
+
+</header>
+
+<main>
+
+<h1>LE CHAOS.</h1>
+
+<p class="subtitle">
+
+  Bienvenue dans le site le moins nécessaire d'Internet.
+
+  Créé sans raison valable.
+
+</p>
+
+<section class="panel">
+
+  <h2>01 // Générateur de n'importe quoi</h2>
+
+  <div class="output" id="phrase">
+
+    Clique. Ou ne clique pas. On s'en fiche.
+
+  </div>
+
+  <button onclick="generate()">GÉNÉRER DU N'IMPORTE QUOI</button>
+
+  <button class="pink" onclick="generate()">ENCORE.</button>
+
+</section>
+
+<section class="grid">
+
+  <div class="panel">
+
+    <h2>02 // Compteur inutile</h2>
+
+    <div class="big" id="counter">0</div>
+
+    <p style="text-align:center;color:#888">
+
+      Nombre de trucs qui se sont passés.
+
+    </p>
+
+    <button onclick="count()">AJOUTER 1</button>
+
+    <button class="dark" onclick="counter=0;updateCounter()">OUBLIER</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>03 // Chat surprise</h2>
+
+    <div class="cat" id="cat">🐈</div>
+
+    <div class="output" id="catText">Il ne sait pas pourquoi il est là.</div>
+
+    <button onclick="catSurprise()">CHOQUER LE CHAT</button>
+
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>04 // Le bouton interdit</h2>
+
+  <div class="output">⚠️ NE CLIQUE ABSOLUMENT PAS.</div>
+
+  <div style="text-align:center">
+
+    <button class="danger" onclick="forbidden()">
+
+      NE PAS CLIQUER !!!
+
+    </button>
+
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>05 // Machine à événements inutiles</h2>
+
+  <div class="output" id="event">
+
+    Aucun événement. Pour l'instant.
+
+  </div>
+
+  <button onclick="eventRandom()">PROVOQUER UN INCIDENT</button>
+
+  <button class="dark" onclick="automatic()">SURPRISE AUTOMATIQUE</button>
+
+</section>
+
+<section class="panel">
+
+  <h2>06 // Terminal de la nullité</h2>
+
+  <div id="terminal">
+
+    [BOOT] RANDOM.EXE INITIALISÉ<br>
+
+    [SYSTEM] AUCUN OBJECTIF DÉTECTÉ<br>
+
+    [INFO] C'EST NORMAL.
+
+  </div>
+
+  <button onclick="terminalLog()">FAIRE QUELQUE CHOSE</button>
+
+  <button class="dark" onclick="clearTerminal()">EFFACER</button>
+
+</section>
+
+<section class="panel" style="text-align:center">
+
+  <h2>07 // Question existentielle</h2>
+
+  <div class="output" id="answer">
+
+    Est-ce qu'une banane peut avoir des regrets ?
+
+  </div>
+
+  <button onclick="question()">POSER UNE QUESTION</button>
+
+</section>
+
+</main>
+
+<div class="popup" id="popup">
+
+  <div class="emoji" id="popupEmoji">🍌</div>
+
+  <h2 id="popupTitle">ALERTE !!!</h2>
+
+  <p id="popupText">Une banane vient de découvrir Internet.</p>
+
+  <button onclick="closePopup()">OK JE M'EN FICHE</button>
+
+</div>
+
+<footer>
+
+  RANDOM.EXE — FABRIQUÉ AVEC 0% DE LOGIQUE.<br><br>
+
+  ©️ 2026 LE MAÎTRE ALÉATOIRE
+
+</footer>
+
+<script>
+
+// =====================================
+
+// RANDOM.EXE - ABSOLUTE NONSENSE ENGINE
+
+// =====================================
+
+let counter = 0;
+
+let autoTimer = null;
+
+const phrases = [
+
+ "Un pingouin vient de voler mon Wi-Fi.",
+
+ "La soupe est une boisson solide.",
+
+ "Erreur 404 : cerveau introuvable.",
+
+ "Ton grille-pain connaît ton prénom.",
+
+ "Une chaise vient de démissionner.",
+
+ "J'ai oublié pourquoi j'étais ici.",
+
+ "Le fromage observe tes mouvements.",
+
+ "Le soleil est peut-être une ampoule.",
+
+ "Un crocodile vient d'acheter un vélo.",
+
+ "La lune a demandé un remboursement.",
+
+ "URGENT : les escargots préparent quelque chose.",
+
+ "Ce site a été codé par une pomme.",
+
+ "Un pixel vient de quitter l'écran.",
+
+ "Le gouvernement des canards est en réunion.",
+
+ "Pourquoi les murs n'ont-ils pas de portes ?",
+
+ "Tu viens de perdre 3 secondes.",
+
+ "Le beurre est actuellement indisponible.",
+
+ "Un caillou a plus de projets que moi.",
+
+ "Ton clavier a besoin de vacances.",
+
+ "Félicitations. Tu n'as rien gagné."
+
+];
+
+const cats = [
+
+ ["🐈","Il vient de voir ses impôts."],
+
+ ["🙀","IL A VU LE CODE SOURCE."],
+
+ ["😾","Il n'apprécie pas cette situation."],
+
+ ["😹","Il a compris la blague. Toi non."],
+
+ ["🐈‍⬛","Il travaille pour la concurrence."],
+
+ ["😿","Il a perdu son poisson."],
+
+ ["🐱","Il n'a aucune idée de ce qui arrive."]
+
+];
+
+const events = [
+
+ "🚨 UN CANARD A PRIS LE CONTRÔLE.",
+
+ "🍌 BANANE QUANTIQUE DÉTECTÉE.",
+
+ "🛸 OVNI EN TRAIN DE COMMANDER UNE PIZZA.",
+
+ "💀 LE SERVEUR A VU UN PAPILLON.",
+
+ "🧀 FROMAGE NON IDENTIFIÉ.",
+
+ "🦆 17 CANARDS ONT ÉTÉ AJOUTÉS AU SYSTÈME.",
+
+ "🌚 LA LUNE EST EN MODE AVION.",
+
+ "📡 SIGNAL REÇU : COUCOU.",
+
+ "🧦 UNE CHAUSSETTE A DISPARU.",
+
+ "🗿 UNE STATUE VIENT DE DIRE BONJOUR.",
+
+ "🐌 UN ESCARGOT BAT UN RECORD DE VITESSE.",
+
+ "🧠 CERVEAU EN MAINTENANCE."
+
+];
+
+const questions = [
+
+ "Pourquoi les poissons ne portent-ils pas de chaussures ?",
+
+ "Est-ce que les nuages ont des propriétaires ?",
+
+ "Combien de pommes faut-il pour construire un ordinateur ?",
+
+ "Est-ce que les chaises ont peur de tomber ?",
+
+ "Qui a donné un prénom aux escaliers ?",
+
+ "Les pâtes savent-elles qu'elles sont des pâtes ?",
+
+ "Pourquoi le lundi existe-t-il ?",
+
+ "Est-ce que les pingouins connaissent le Wi-Fi ?"
+
+];
+
+const answers = [
+
+ "Absolument pas.",
+
+ "Oui, mais uniquement le mardi.",
+
+ "Le conseil des patates a refusé.",
+
+ "42, évidemment.",
+
+ "Je refuse de répondre.",
+
+ "Demande à ton grille-pain.",
+
+ "La réponse est une chaise.",
+
+ "Erreur : logique non trouvée."
+
+];
+
+function random(arr) {
+
+ return arr[Math.floor(Math.random()*arr.length)];
+
+}
+
+function generate() {
+
+ document.getElementById("phrase").textContent=random(phrases);
+
+ log("Nouvelle phrase générée. Pourquoi ?");
+
+}
+
+function count() {
+
+ counter++;
+
+ updateCounter();
+
+}
+
+function updateCounter() {
+
+ document.getElementById("counter").textContent=counter;
+
+}
+
+function catSurprise() {
+
+ const c=random(cats);
+
+ document.getElementById("cat").textContent=c[0];
+
+ document.getElementById("catText").textContent=c[1];
+
+ log("Le chat a été informé.");
+
+}
+
+function showPopup(emoji,title,message) {
+
+ document.getElementById("popupEmoji").textContent=emoji;
+
+ document.getElementById("popupTitle").textContent=title;
+
+ document.getElementById("popupText").textContent=message;
+
+ document.getElementById("popup").classList.add("show");
+
+}
+
+function closePopup() {
+
+ document.getElementById("popup").classList.remove("show");
+
+}
+
+function forbidden() {
+
+ const surprises=[
+
+  ["🍌","ERREUR BANANE","Une banane vient de devenir administrateur."],
+
+  ["🐈","CHAT DÉTECTÉ","Le chat a vu ce que tu as fait."],
+
+  ["🦆","ALERTE CANARD","Un canard réclame un entretien."],
+
+  ["🗿","OH NON","La statue te regarde."],
+
+  ["💀","FATAL NONSENSE","Le cerveau a quitté la conversation."]
+
+ ];
+
+ const s=random(surprises);
+
+ showPopup(...s);
+
+ document.body.classList.add("glitch");
+
+ setTimeout(()=>document.body.classList.remove("glitch"),500);
+
+ log("LE BOUTON INTERDIT A ÉTÉ ACTIVÉ.","warning");
+
+}
+
+function eventRandom() {
+
+ const e=random(events);
+
+ document.getElementById("event").textContent=e;
+
+ log(e);
+
+}
+
+function automatic() {
+
+ if(autoTimer) {
+
+  clearInterval(autoTimer);
+
+  autoTimer=null;
+
+  log("MODE AUTOMATIQUE DÉSACTIVÉ.");
+
+  return;
+
+ }
+
+ log("MODE AUTOMATIQUE ACTIVÉ.");
+
+ eventRandom();
+
+ autoTimer=setInterval(()=>{
+
+  eventRandom();
+
+  if(Math.random()>.7) {
+
+   generate();
+
+  }
+
+  if(Math.random()>.85) {
+
+   catSurprise();
+
+  }
+
+  if(Math.random()>.93) {
+
+   showPopup("🛸","INTRUSION","Une patate vient d'entrer dans le système.");
+
+  }
+
+ },2500);
+
+}
+
+function question() {
+
+ document.getElementById("answer").textContent=
+
+ random(questions)+" "+random(answers);
+
+}
+
+function log(message,type) {
+
+ const t=document.getElementById("terminal");
+
+ const line=document.createElement("div");
+
+ line.textContent=
+
+  "["+new Date().toLocaleTimeString("fr-FR")+"] "+message;
+
+ if(type==="warning") line.style.color="#ff43a5";
+
+ t.appendChild(line);
+
+ t.scrollTop=t.scrollHeight;
+
+ while(t.children.length>60) t.removeChild(t.firstChild);
+
+}
+
+function terminalLog() {
+
+ const messages=[
+
+  "Chargement de la patate...",
+
+  "Calcul du nombre de canards...",
+
+  "Erreur : trop de fromage.",
+
+  "Connexion au serveur des escargots...",
+
+  "Pourquoi sommes-nous ici ?",
+
+  "Optimisation du grille-pain...",
+
+  "Chargement de 0 fichiers...",
+
+  "Recherche du sens de la vie...",
+
+  "Résultat : introuvable.",
+
+  "Le système est très occupé à ne rien faire."
+
+ ];
+
+ log(random(messages));
+
+}
+
+function clearTerminal() {
+
+ document.getElementById("terminal").innerHTML="";
+
+ log("Terminal nettoyé. Rien n'a changé.");
+
+}
+
+// ÉVÉNEMENTS ALÉATOIRES EN ARRIÈRE-PLAN
+
+setInterval(()=>{
+
+ if(Math.random()>.72) {
+
+  log(random([
+
+   "Un événement inutile vient de se produire.",
+
+   "Le système a éternué.",
+
+   "Un pixel a changé d'avis.",
+
+   "Une patate est passée par ici.",
+
+   "Tout va bien. Probablement."
+
+  ]));
+
+ }
+
+ if(Math.random()>.97) {
+
+  showPopup("🐸","SURPRISE","Une grenouille te souhaite une bonne journée.");
+
+ }
+
+},5000);
+
+</script>
+
+</body>
+
+</html>
