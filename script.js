@@ -371,5 +371,33 @@ setInterval(()=>{
   showPopup("🐸","SURPRISE","Une grenouille te souhaite une bonne journée.");
 
  }
+ if (Math.random() < .10) {
+  apparitionHéritier();
+ }
 
 },5000);
+
+function apparitionHéritier() {
+    const popup = document.createElement("div");
+
+    popup.className = "heritier-popup";
+
+    popup.innerHTML = `
+        <h1>🎉 FÉLICITATIONS !</h1>
+
+        <h2>
+            Tu as gagné de voir l'héritier du maître aléatoire !
+        </h2>
+
+        <img src="IMG_5298.png" alt="Le chat choqué">
+
+        <p>UNE APPARITION EXTRÊMEMENT RARE</p>
+
+        <button onclick="this.parentElement.remove()">
+            J'AI VU L'HÉRITIER
+        </button>
+    `;
+
+    document.body.appendChild(popup);
+}
+
