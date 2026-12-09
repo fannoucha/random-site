@@ -231,7 +231,7 @@ function apparitionHéritier() {
  showPopup(
   "🙀",
   "FÉLICITATIONS !",
-  "Tu as découvert l'héritier du maître aléatoire ! 🐈"
+  "Tu as découvert l'héritier du maître aléatoire ! 🐈‍⬛"
  );
 
  // Affiche la photo dans la popup existante
