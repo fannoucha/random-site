@@ -307,3 +307,32 @@ body.glitch {
   100% { transform:translate(0); }
 
 }
+.heritier-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.95);
+    color: #00ff88;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    gap: 20px;
+}
+
+.heritier-popup img {
+    width: 250px;
+    max-width: 80%;
+    border-radius: 20px;
+}
+
+.heritier-popup button {
+    padding: 15px 25px;
+    cursor: pointer;
+    background: #00ff88;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
